@@ -20,3 +20,27 @@ export const GET_DEVELOPER_PROJECTS = `
     p.description AS description
   ORDER BY p.name
 `;
+
+export const GET_DEVELOPER_PROFILE = `
+  MATCH (d:Developer {id: $developerId})
+
+  OPTIONAL MATCH (d)-[:HAS_SKILL]->(s:Skill)
+
+  OPTIONAL MATCH (d)-[:BUILT]->(p:Project)
+
+  RETURN
+    d.id AS developerId,
+    d.name AS developerName,
+
+    collect(DISTINCT {
+      id: s.id,
+      name: s.name,
+      category: s.category
+    }) AS skills,
+
+    collect(DISTINCT {
+      id: p.id,
+      name: p.name,
+      description: p.description
+    }) AS projects
+`;

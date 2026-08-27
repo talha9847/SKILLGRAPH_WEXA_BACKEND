@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import {
   getDeveloperSkills,
   getDeveloperProjects,
+  getDeveloperProfile,
 } from "../services/developer.service.js";
 
 export async function getDeveloperSkillsController(
@@ -67,3 +68,32 @@ export async function getDeveloperProjectsController(
     });
   }
 }
+export const getDeveloperProfileController = async (
+  req: Request,
+  res: Response,
+) => {
+  try {
+    const { developerId } = req.params as { developerId: string };
+
+    const profile = await getDeveloperProfile(developerId);
+
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: "Developer not found",
+      });
+    }
+
+    return res.json({
+      success: true,
+      data: profile,
+    });
+  } catch (error) {
+    console.error("Error fetching developer profile:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch developer profile",
+    });
+  }
+};

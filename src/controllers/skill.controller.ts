@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { getSkillGraph } from "../services/skill.service.js";
+import { getSkillGraph, getSkillById } from "../services/skill.service.js";
 
 export async function getSkillGraphController(
   req: Request,
@@ -41,3 +41,30 @@ export async function getSkillGraphController(
     });
   }
 }
+
+export const getSkillByIdController = async (req: Request, res: Response) => {
+  try {
+    const { skillId } = req.params as { skillId: string };
+
+    const skill = await getSkillById(skillId);
+
+    if (!skill) {
+      return res.status(404).json({
+        success: false,
+        message: "Skill not found",
+      });
+    }
+
+    return res.json({
+      success: true,
+      data: skill,
+    });
+  } catch (error) {
+    console.error("Error fetching skill:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch skill",
+    });
+  }
+};

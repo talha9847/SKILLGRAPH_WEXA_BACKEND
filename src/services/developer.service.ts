@@ -2,6 +2,7 @@ import { driver } from "../config/database.js";
 import {
   GET_DEVELOPER_SKILLS,
   GET_DEVELOPER_PROJECTS,
+  GET_DEVELOPER_PROFILE,
 } from "../queries/developer.queries.js";
 
 export async function getDeveloperSkills(developerId: string) {
@@ -40,3 +41,29 @@ export async function getDeveloperProjects(developerId: string) {
     await session.close();
   }
 }
+
+export const getDeveloperProfile = async (developerId: string) => {
+  const session = driver.session();
+  const result = await session.run(GET_DEVELOPER_PROFILE, {
+    developerId,
+  });
+
+  if (result.records.length === 0) {
+    return null;
+  }
+
+  const record = result.records[0];
+  if (!record) return null;
+  return {
+    developerId: record.get("developerId"),
+    developerName: record.get("developerName"),
+
+    skills: record
+      .get("skills")
+      .filter((skill: { id: string | null }) => skill.id !== null),
+
+    projects: record
+      .get("projects")
+      .filter((project: { id: string | null }) => project.id !== null),
+  };
+};

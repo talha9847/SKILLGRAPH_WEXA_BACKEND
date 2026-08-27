@@ -26,3 +26,8 @@ export const GET_SKILL_GRAPH = `
       type: type(relationship)
     }) AS relationships
 `;
+
+export const GET_SKILL_BY_ID = `
+  MATCH (s:Skill {id: $skillId})
+  RETURN s
+`;
