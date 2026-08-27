@@ -3,6 +3,7 @@ import cors from "cors";
 import developerRoutes from "./routes/developer.routes.js";
 import skillRoutes from "./routes/skill.routes.js";
 import jobRoleRoutes from "./routes/job-role.routes.js";
+import careerRoutes from "./routes/career.routes.js";
 
 const app = express();
 
@@ -18,4 +19,5 @@ app.get("/health", (_req, res) => {
 app.use("/api/developers", developerRoutes);
 app.use("/api/skills", skillRoutes);
 app.use("/api/job-roles", jobRoleRoutes);
+app.use("/api/career", careerRoutes);
 export default app;
